@@ -66,6 +66,7 @@ function NotaForm() {
           ]);
           if (e1 || e2) throw e1 || e2;
           const sale = s as Sale;
+          if (!sale.payment_plan) throw new Error("Nota lama tidak bisa diubah. Batalkan nota ini, lalu buat nota baru.");
           setNumber(sale.number);
           setDate(sale.date);
           setCustomerId(sale.customer_id ?? "");
