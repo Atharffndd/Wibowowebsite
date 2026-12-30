@@ -60,6 +60,7 @@ export default function NotaDetail() {
   const waSummary = `Nota ${sale.number}${sale.customer_name ? ` (${sale.customer_name})` : ""}\n${settings.company_name} Supplier · Total ${rp(sale.total)}`;
 
   async function cancel() {
+    if (Number(sale.return_amount) > 0) return alert("Nota ini masih punya retur. Batalkan returnya dulu di menu Retur, supaya stoknya tidak terhitung dua kali.");
     if (!confirm(`Batalkan nota ${sale.number}? Stok akan dikembalikan${Number(sale.paid_amount) > 0 ? ` dan pembayaran ${rp(sale.paid_amount)} ikut batal` : ""}.`)) return;
     const { error } = await sb().rpc("cancel_document", { p_kind: "sale", p_id: sale.id });
     if (error) alert(error.message);
